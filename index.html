@@ -69,23 +69,18 @@
       <!-- Твой герой -->
       <section id="scr-hero" class="screen hidden">
         <div class="card hero-card">
-          <div class="hero-top">
-            <div class="hero-preview">
-              <h2 class="hero-title">Твой герой</h2>
-              <i class="spark"></i>
-              <canvas id="hero-preview"></canvas>
-              <i class="cloud-deco c1"></i>
+          <div class="hero-stage">
+            <h2 class="hero-title">Твой герой</h2>
+            <div class="stage-box"><i class="spark"></i><canvas id="hero-preview"></canvas></div>
+          </div>
+          <div id="hero-options" class="hero-options"></div>
+          <div class="hero-actions">
+            <button id="btn-start" class="pbtn">На старт</button>
+            <div class="gender" role="group" aria-label="Пол героя">
+              <button id="g-0" class="g-btn">Мальчик</button>
+              <button id="g-1" class="g-btn">Девочка</button>
             </div>
-            <div id="hero-options" class="hero-options"></div>
-            <div class="hero-actions">
-              <button id="btn-start" class="pbtn">На старт</button>
-              <div class="gender" role="group" aria-label="Пол героя">
-                <button id="g-0" class="g-btn">Мальчик</button>
-                <button id="g-1" class="g-btn">Девочка</button>
-              </div>
-              <button id="btn-hero-back" class="pbtn ghost small">Назад</button>
-              <i class="cloud-deco c2"></i>
-            </div>
+            <button id="btn-hero-back" class="pbtn ghost small">Назад</button>
           </div>
           <div class="hero-divider"></div>
           <div id="costumes" class="costumes"></div>

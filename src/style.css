@@ -305,15 +305,15 @@ button {
 .corner {
   position: absolute;
   top: calc(10px + var(--safe-t));
-  right: calc(12px + var(--safe-r));
+  left: calc(12px + var(--safe-l));
   font-family: inherit;
   font-size: 16px;
 }
 
 .qr-card {
   position: absolute;
-  left: calc(16px + var(--safe-l));
-  top: calc(14px + var(--safe-t));
+  left: calc(12px + var(--safe-l));
+  top: calc(58px + var(--safe-t));
   padding: 10px;
   border-radius: 16px;
   display: flex;
@@ -332,53 +332,65 @@ button {
 
 /* ---------- твой герой ---------- */
 
+/*
+ * Сетка экрана героя:
+ *  - большой экран — как на макете: превью | выбор | кнопки, ниже костюмы во всю ширину;
+ *  - низкий альбомный (телефон) — превью и кнопки слева, выбор и костюмы справа;
+ *  - портрет — всё в столбик с прокруткой.
+ */
 .hero-card {
   width: min(1000px, 100%);
-  max-height: 100%;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
+  height: min(600px, 100%);
+  padding: 14px 18px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.05fr);
+  grid-template-areas:
+    'stage opts actions'
+    'div div div'
+    'cos cos cos';
+  gap: 10px 16px;
   overflow: hidden;
 }
 
-.hero-top {
-  display: grid;
-  grid-template-columns: 1.1fr auto 1fr;
-  align-items: stretch;
-  gap: 12px;
-  padding: 14px 20px 10px;
-  min-height: 0;
-}
-
-.hero-preview {
-  position: relative;
+.hero-stage {
+  grid-area: stage;
   display: flex;
   flex-direction: column;
-  align-items: center;
   min-height: 0;
+  min-width: 0;
 }
 
 .hero-title {
-  align-self: flex-start;
   font-family: var(--px-font);
   font-weight: 700;
   font-size: 28px;
   line-height: 1;
+  white-space: nowrap;
+}
+
+.stage-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 4px;
 }
 
 #hero-preview {
-  height: clamp(110px, 30vh, 220px);
+  height: 100%;
+  max-height: 230px;
   width: auto;
   aspect-ratio: 32 / 44;
-  margin-top: 4px;
   border-bottom: 3px dotted var(--ink);
-  padding-bottom: 2px;
 }
 
 .spark {
   position: absolute;
-  top: 26%;
-  left: 62%;
+  top: 14%;
+  left: calc(50% + 18%);
   width: 18px;
   height: 18px;
   background:
@@ -396,21 +408,19 @@ button {
   opacity: 0.9;
 }
 
-.hero-preview .c1 {
-  left: 0;
-  top: 46%;
-}
-
 .hero-options {
-  display: grid;
-  align-content: center;
+  grid-area: opts;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
 }
 
 .opt-row {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  padding: 5px 4px;
+  gap: 8px;
+  padding: 4px;
 }
 
 .opt-row + .opt-row {
@@ -418,10 +428,11 @@ button {
 }
 
 .opt {
-  --s: clamp(40px, 12vh, 64px);
+  --s: clamp(36px, 10vh, 62px);
+  flex: none;
   width: var(--s);
   height: var(--s);
-  padding: 3px;
+  padding: 2px;
   border: 3px solid transparent;
   border-radius: 12px;
   background: transparent;
@@ -446,11 +457,12 @@ button {
 }
 
 .hero-actions {
-  position: relative;
+  grid-area: actions;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .gender {
@@ -462,6 +474,7 @@ button {
 }
 
 .g-btn {
+  flex: 1;
   border: 0;
   background: transparent;
   padding: 7px 12px;
@@ -469,6 +482,7 @@ button {
   font-weight: 800;
   font-size: 14px;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .g-btn + .g-btn {
@@ -485,15 +499,10 @@ button {
   outline-offset: -4px;
 }
 
-.hero-actions .c2 {
-  right: 10px;
-  bottom: 6px;
-}
-
 .hero-divider {
+  grid-area: div;
   position: relative;
   height: 2px;
-  margin: 0 12px;
   background: var(--ink);
 }
 
@@ -511,28 +520,32 @@ button {
 }
 
 .costumes {
+  grid-area: cos;
   display: flex;
   gap: 12px;
-  padding: 14px 16px 16px;
+  padding: 3px 3px 6px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   min-height: 0;
+  min-width: 0;
 }
 
 .cos-card {
   position: relative;
   flex: none;
-  width: clamp(190px, 29vw, 300px);
-  scroll-snap-align: center;
+  width: clamp(170px, 28vw, 290px);
+  height: 100%;
+  scroll-snap-align: start;
   border: 3px solid var(--line);
   border-radius: 14px;
   background: #fbfefb;
-  padding: 10px 10px 8px;
+  padding: 8px 8px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .cos-card.on {
@@ -542,35 +555,160 @@ button {
 
 .cos-tag {
   position: absolute;
-  top: 6px;
+  top: 5px;
   left: 8px;
   font-size: 11px;
   color: var(--muted);
 }
 
 .cos-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: clamp(70px, 21vh, 140px);
+  gap: 5%;
 }
 
+/* Размеры от самой области картинки — не вылезают за карточку при любой высоте. */
 .cos-suit {
-  height: 100%;
+  flex: none;
+  height: min(84cqh, 50cqw);
   width: auto;
   aspect-ratio: 30 / 32;
 }
 
 .cos-art .pack {
-  height: 92%;
+  height: min(80cqh, 57cqw);
+  width: auto;
 }
 
 .cos-name {
-  font-size: clamp(14px, 4.4vh, 21px);
+  flex: none;
+  font-size: clamp(12px, 3.6vh, 20px);
   line-height: 1.1;
   text-align: center;
   color: var(--ink);
+}
+
+/* Телефон в альбомной ориентации: экран низкий, раскладываем в две колонки. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #scr-hero {
+    padding: calc(6px + var(--safe-t)) calc(8px + var(--safe-r)) calc(6px + var(--safe-b)) calc(8px + var(--safe-l));
+  }
+  .hero-card {
+    height: 100%;
+    border-radius: 16px;
+    padding: 8px 10px;
+    grid-template-columns: minmax(130px, 24%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'stage opts'
+      'stage cos'
+      'actions cos';
+    gap: 6px 10px;
+  }
+  .hero-divider {
+    display: none;
+  }
+  .hero-title {
+    font-size: 18px;
+  }
+  .hero-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .opt-row {
+    gap: 2px;
+    padding: 0 6px;
+  }
+  .opt-row:first-child {
+    padding-left: 0;
+  }
+  .opt-row + .opt-row {
+    border-top: 0;
+    border-left: 2px solid var(--line);
+  }
+  .opt {
+    --s: clamp(32px, 12vh, 46px);
+    border-width: 2px;
+    border-radius: 9px;
+  }
+  .hero-actions {
+    align-items: stretch;
+    gap: 7px;
+  }
+  .hero-actions .pbtn {
+    margin: 4px;
+    font-size: 16px;
+    padding: 7px 10px 8px;
+  }
+  .hero-actions .pbtn.small {
+    font-size: 13px;
+    padding: 5px 8px 6px;
+  }
+  .g-btn {
+    font-size: 12px;
+    padding: 5px 4px;
+  }
+  .costumes {
+    gap: 8px;
+    padding: 2px 2px 4px;
+  }
+  .cos-card {
+    width: clamp(150px, 28vw, 240px);
+    border-width: 2px;
+    padding: 6px 6px 4px;
+    border-radius: 12px;
+  }
+  .cos-tag {
+    font-size: 10px;
+    top: 3px;
+    left: 6px;
+  }
+  .cos-name {
+    font-size: clamp(11px, 4vh, 15px);
+  }
+}
+
+/* Портрет (планшеты; на телефонах сверху ещё и просьба повернуть экран). */
+@media (orientation: portrait) {
+  .hero-card {
+    height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'stage actions'
+      'opts opts'
+      'div div'
+      'cos cos';
+  }
+  .stage-box {
+    height: min(42vw, 260px);
+    flex: none;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .opt {
+    --s: min(15vw, 64px);
+  }
+  .cos-card {
+    width: min(62vw, 290px);
+    height: auto;
+  }
+  .cos-art {
+    flex: none;
+    height: min(34vw, 150px);
+  }
+  .cos-name {
+    font-size: 16px;
+  }
 }
 
 /* ---------- пачка ---------- */
@@ -1033,24 +1171,8 @@ button {
     font-size: 20px;
     padding: 9px 22px 10px;
   }
-  .hero-top {
-    padding: 8px 14px 6px;
-  }
-  .hero-title {
-    font-size: 21px;
-  }
   .pbtn {
     font-size: 17px;
-  }
-  .opt-row {
-    padding: 3px;
-    gap: 6px;
-  }
-  .costumes {
-    padding: 10px 12px 10px;
-  }
-  .cos-card {
-    padding: 6px 8px;
   }
   #hud {
     padding-top: calc(6px + var(--safe-t));
