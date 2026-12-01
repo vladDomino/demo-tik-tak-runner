@@ -1,0 +1,9 @@
+{
+  "name": "Pixel Runner",
+  "short_name": "Pixel Runner",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#14121f",
+  "theme_color": "#14121f",
+  "start_url": "./"
+}

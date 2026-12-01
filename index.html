@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f2faf3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 6%22 shape-rendering=%22crispEdges%22%3E%3Cpath fill=%22%231c2b21%22 d=%22M6 0h3v1h1v2h-1v1h-1v1h-3v1h-4v-1h-1v-1h-1v-2h1v-1h2v-1h3z%22/%3E%3Cpath fill=%22%23ff8a1f%22 d=%22M6 1h3v2h-1v1h-7v-1h1v-1h4z%22/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <title>Собирай на всех!</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game"></div>
+
+      <!-- HUD во время забега -->
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="hud-count"><img class="dragee-ico" alt="" /><span id="hud-score">000</span></div>
+          <div id="hud-bar" class="seg-bar"></div>
+        </div>
+        <div class="hud-mid">1 драже = 1 балл</div>
+        <div class="hud-right">
+          <span class="hud-hi">HI <span id="hud-best">000</span></span>
+          <button id="btn-pause" class="icon-btn" aria-label="Пауза">II</button>
+        </div>
+      </div>
+
+      <div id="toast" class="hidden"></div>
+      <div id="hint" class="hidden">Тапни — прыжок · держи — выше</div>
+
+      <!-- Главное меню -->
+      <section id="scr-menu" class="screen">
+        <div class="card menu-card">
+          <h1 class="title">Собирай на&nbsp;всех!</h1>
+          <ul class="rules">
+            <li><img class="dragee-ico" alt="" />1 драже = 1 балл</li>
+            <li><i class="ico ico-shuffle"></i>Вкусы выпадают случайно</li>
+            <li><i class="ico ico-retry"></i>До трёх попыток, в зачёт — лучшая</li>
+          </ul>
+          <label class="field">
+            <span>Твоё имя</span>
+            <input id="nick" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Игрок" />
+          </label>
+          <button id="btn-play" class="pbtn big">Играть</button>
+          <div class="menu-row">
+            <button id="btn-board" class="pbtn ghost">Топ-100</button>
+            <span id="menu-attempts" class="muted"></span>
+          </div>
+        </div>
+        <div id="desk-qr" class="card qr-card hidden">
+          <canvas id="qr"></canvas>
+          <span>Играть на телефоне</span>
+        </div>
+        <button id="btn-mute" class="icon-btn corner" aria-label="Звук"></button>
+      </section>
+
+      <!-- Твой герой -->
+      <section id="scr-hero" class="screen hidden">
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div class="hero-preview">
+              <h2 class="hero-title">Твой герой</h2>
+              <i class="spark"></i>
+              <canvas id="hero-preview"></canvas>
+              <i class="cloud-deco c1"></i>
+            </div>
+            <div id="hero-options" class="hero-options"></div>
+            <div class="hero-actions">
+              <button id="btn-start" class="pbtn">На старт</button>
+              <div class="gender" role="group" aria-label="Пол героя">
+                <button id="g-0" class="g-btn">Мальчик</button>
+                <button id="g-1" class="g-btn">Девочка</button>
+              </div>
+              <button id="btn-hero-back" class="pbtn ghost small">Назад</button>
+              <i class="cloud-deco c2"></i>
+            </div>
+          </div>
+          <div class="hero-divider"></div>
+          <div id="costumes" class="costumes"></div>
+        </div>
+      </section>
+
+      <!-- Пауза -->
+      <section id="scr-pause" class="screen hidden">
+        <div class="card narrow">
+          <h2 class="title small">Пауза</h2>
+          <button id="btn-resume" class="pbtn big">Продолжить</button>
+          <button id="btn-quit" class="pbtn ghost">В меню</button>
+        </div>
+      </section>
+
+      <!-- Финальный экран -->
+      <section id="scr-over" class="screen full hidden">
+        <div class="over">
+          <div class="over-top">
+            <div class="hud-count"><img class="dragee-ico" alt="" /><span id="over-count">000</span></div>
+            <span id="over-attempt" class="over-attempt">1/3</span>
+          </div>
+          <i class="cloud-deco c1"></i>
+          <i class="cloud-deco c2"></i>
+          <p id="over-badge" class="over-badge"></p>
+          <h2 id="over-title" class="over-title">Собрано 0 драже</h2>
+          <p id="over-sub" class="over-sub"></p>
+          <div id="over-packs" class="over-packs"></div>
+          <p id="over-note" class="over-note"></p>
+          <div class="over-btns">
+            <button id="btn-again" class="pbtn big">Сыграть ещё</button>
+            <button id="btn-over-board" class="pbtn ghost small">Топ-100</button>
+            <button id="btn-over-menu" class="pbtn ghost small">Меню</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Рейтинг -->
+      <section id="scr-board" class="screen hidden">
+        <div class="card board">
+          <div class="board-head">
+            <h2 class="title small">Топ-100</h2>
+            <button id="btn-board-back" class="pbtn ghost small">Назад</button>
+          </div>
+          <ol id="board-list"></ol>
+          <p class="note">Демо: рейтинг хранится только в этом браузере. 100 лучших игроков получат запас драже, чтобы угостить свою компанию.</p>
+        </div>
+      </section>
+
+      <div id="rotate">
+        <div class="rotate-ico"></div>
+        <p>Поверни телефон<br />горизонтально</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
